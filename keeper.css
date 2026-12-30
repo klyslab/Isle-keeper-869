@@ -141,3 +141,7 @@ button.k-plain {
     line-height: 1.8; 
 }
 #reply-send { margin-top: 6px; }
+html, body {
+    height: auto;
+    overflow-y: auto;
+}
