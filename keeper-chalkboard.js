@@ -12,6 +12,18 @@
         if (view) view.hidden = (viewId !== "chalkboard-view");
     };
 
+    // Keep the label you are on in view when the row of labels is swiped
+    const showWithTabs = show;
+    show = function (viewId) {
+        showWithTabs(viewId);
+        requestAnimationFrame(() => {
+            const active = document.querySelector("main:not([hidden]) .k-main-tab.active");
+            if (!active) return;
+            const row = active.parentElement;
+            row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+        });
+    };
+
     const style = document.createElement("style");
     style.textContent = `
       #chalkboard-view .kc-form { background:#FFFDF7; box-shadow:0 4px 15px rgba(0,0,0,0.08); border-radius:8px; padding:18px 20px; margin:0 0 24px; text-align:left; }

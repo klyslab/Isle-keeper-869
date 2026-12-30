@@ -1,26 +1,11 @@
 /* Isle Keeper desk: firefly messages */
 /* Main labels: Letters and Fireflies */
-.k-main-tabs { 
-    display: flex; 
-    justify-content: center; 
-    gap: 10px; 
-    margin-bottom: 26px; 
-}
+.k-main-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 26px; }
 .k-main-tab { padding: 10px 26px; background: #EFE9DD; }
 .k-main-tab.active { background: #C9D9DC; }
 
-.k-tabs { 
-    display: flex; 
-    justify-content: center; 
-    gap: 8px; 
-    margin-bottom: 22px; 
-    flex-wrap: wrap; 
-}
-.k-tab { 
-    padding: 9px 18px; 
-    font-size: 18px; 
-    background: #EFE9DD; 
-}
+.k-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+.k-tab { padding: 9px 18px; font-size: 15px; background: #EFE9DD; }
 .k-tab.active { background: #C9D9DC; }
 
 .k-ffitem {
@@ -33,9 +18,10 @@
 .k-ffitem .k-excerpt { margin: 8px 0 14px; white-space: pre-wrap; }
 
 .k-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.k-actions button { padding: 9px 20px; font-size: 18px; }
+.k-actions button { padding: 9px 20px; font-size: 15px; }
 .k-approve { background: #DCE6E8; }
 .k-hide { background: #EFE7DC; }
+
 
 /* Firefly kinds on the desk, and the "Write as Isle Keeper" box */
 .k-kind { display: inline-block; margin: 6px 0 0; padding: 3px 12px; border-radius: 999px; font-size: 13px; }
@@ -60,3 +46,17 @@
 .k-write textarea { resize: vertical; }
 .k-write .k-count { margin: 0 0 10px; text-align: right; font-size: 13px; color: #7a7467; }
 .k-write button { padding: 9px 20px; font-size: 15px; }
+
+/* The four labels (Letters, Fireflies, Write, Chalkboard) swipe left and right on a small screen */
+.k-main-tabs {
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;            /* hide the scroll bar (Firefox) */
+    padding-bottom: 4px;
+}
+.k-main-tabs::-webkit-scrollbar { display: none; }   /* hide the scroll bar (Chrome, Safari) */
+.k-main-tab { flex: none; white-space: nowrap; }
+/* centred when they all fit, scrollable from the left edge when they don't */
+.k-main-tabs > :first-child { margin-left: auto; }
+.k-main-tabs > :last-child  { margin-right: auto; }
