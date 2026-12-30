@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Isle Keeper</title>
+    <link rel="stylesheet" href="keeper.css">
+    <link rel="stylesheet" href="keeper-fireflies.css">
+</head>
+<body>
+
+    <!-- Sign in -->
+    <main id="login-view" class="k-view">
+        <h1>Isle Keeper</h1>
+        <p class="k-sub">Only the Keeper can open this desk.</p>
+        <form id="login-form" class="k-card">
+            <input id="login-email" type="email" placeholder="Email" autocomplete="username" required>
+            <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" required>
+            <button id="login-button" type="submit">Sign in</button>
+            <p id="login-status" class="k-status" role="status"></p>
+        </form>
+    </main>
+
+    <!-- The desk: list of forwarded letters -->
+    <main id="desk-view" class="k-view" hidden>
+        <div class="k-main-tabs">
+            <button class="k-main-tab active" type="button" data-go="letters">Letters</button>
+            <button class="k-main-tab" type="button" data-go="fireflies">Fireflies</button>
+        </div>
+        <h1>Isle Keeper's Desk</h1>
+        <p id="desk-summary" class="k-sub"></p>
+        <div id="desk-list" class="k-list"></div>
+        <p id="desk-status" class="k-status" role="status"></p>
+        <button id="desk-refresh" class="k-plain" type="button">Refresh</button>
+        <button id="signout-button" class="k-plain" type="button">Sign out</button>
+    </main>
+
+    <!-- One letter and the reply box -->
+    <main id="reply-view" class="k-view" hidden>
+        <h1>Reply as the Isle Keeper</h1>
+        <p id="reply-deadline" class="k-sub"></p>
+        <div class="k-paper">
+            <p class="k-greeting">Dear someone,</p>
+            <div id="reply-letter" class="k-text"></div>
+            <div id="reply-letter-stickers" class="k-stickers"></div>
+        </div>
+        <div class="k-paper">
+            <p class="k-greeting">Dear Islander,</p>
+            <textarea id="reply-body" placeholder="Write your reply..." maxlength="1600"></textarea>
+            <p id="reply-counter" class="k-counter">0 / 1500</p>
+            <p class="k-sign">With care,<br>the Isle Keeper</p>
+        </div>
+        <button id="reply-send" type="button">Send reply</button>
+        <p id="reply-status" class="k-status" role="status"></p>
+        <button id="reply-back" class="k-plain" type="button">← Back to the desk</button>
+    </main>
+
+    <!-- Firefly messages: approve or hide -->
+    <main id="fireflies-view" class="k-view" hidden>
+        <div class="k-main-tabs">
+            <button class="k-main-tab" type="button" data-go="letters">Letters</button>
+            <button class="k-main-tab active" type="button" data-go="fireflies">Fireflies</button>
+        </div>
+        <h1>Firefly messages</h1>
+        <p id="kf-summary" class="k-sub"></p>
+        <div class="k-tabs">
+            <button id="kf-tab-pending" class="k-tab" type="button" data-status="pending">Waiting</button>
+            <button id="kf-tab-approved" class="k-tab" type="button" data-status="approved">Approved</button>
+            <button id="kf-tab-hidden" class="k-tab" type="button" data-status="hidden">Hidden</button>
+        </div>
+        <div id="kf-list" class="k-list"></div>
+        <p id="kf-status" class="k-status" role="status"></p>
+        <button id="kf-refresh" class="k-plain" type="button">Refresh</button>
+        <button id="kf-signout" class="k-plain" type="button">Sign out</button>
+    </main>
+
+    <script src="supabase-config.js"></script>
+    <script src="keeper.js"></script>
+    <script src="keeper-fireflies.js"></script>
+</body>
+</html>

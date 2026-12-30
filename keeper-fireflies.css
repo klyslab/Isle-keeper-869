@@ -1,0 +1,62 @@
+/* Isle Keeper desk: firefly messages */
+/* Main labels: Letters and Fireflies */
+.k-main-tabs { 
+    display: flex; 
+    justify-content: center; 
+    gap: 10px; 
+    margin-bottom: 26px; 
+}
+.k-main-tab { padding: 10px 26px; background: #EFE9DD; }
+.k-main-tab.active { background: #C9D9DC; }
+
+.k-tabs { 
+    display: flex; 
+    justify-content: center; 
+    gap: 8px; 
+    margin-bottom: 22px; 
+    flex-wrap: wrap; 
+}
+.k-tab { 
+    padding: 9px 18px; 
+    font-size: 18px; 
+    background: #EFE9DD; 
+}
+.k-tab.active { background: #C9D9DC; }
+
+.k-ffitem {
+    background: #FFFDF7;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-radius: 8px;
+    padding: 18px 20px;
+    text-align: left;
+}
+.k-ffitem .k-excerpt { margin: 8px 0 14px; white-space: pre-wrap; }
+
+.k-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.k-actions button { padding: 9px 20px; font-size: 18px; }
+.k-approve { background: #DCE6E8; }
+.k-hide { background: #EFE7DC; }
+
+/* Firefly kinds on the desk, and the "Write as Isle Keeper" box */
+.k-kind { display: inline-block; margin: 6px 0 0; padding: 3px 12px; border-radius: 999px; font-size: 13px; }
+.k-kind-thought { background: #D7E6F7; }
+.k-kind-words   { background: #FFF0B3; }
+.k-kind-wish    { background: #F9D9E3; }
+
+.k-write {
+    background: #FFFDF7;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 0 0 24px;
+    text-align: left;
+}
+.k-write h2 { margin: 0 0 12px; font-size: 18px; font-weight: normal; }
+.k-write select, .k-write textarea {
+    width: 100%; box-sizing: border-box; margin: 0 0 8px; padding: 10px;
+    font-family: inherit; font-size: 15px;
+    border: 1px solid #D9D2C3; border-radius: 8px; background: #fff;
+}
+.k-write textarea { resize: vertical; }
+.k-write .k-count { margin: 0 0 10px; text-align: right; font-size: 13px; color: #7a7467; }
+.k-write button { padding: 9px 20px; font-size: 15px; }
